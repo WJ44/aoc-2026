@@ -1,0 +1,13 @@
+.venv
+
+.env*
+!.env
+
+puzzles/*/*.txt
+!puzzles/*/test*.txt
+
+__pycache__/
+
+.mypy_cache/
+
+.vscode/
