@@ -6,8 +6,20 @@ readme = "README.md"
 authors = [
     { name = "Wesley Joosten", email = "git@wjoosten.nl" }
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 dependencies = [
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+    "ty>=0.0.114",
+]
+
+[tool.ruff]
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

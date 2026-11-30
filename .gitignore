@@ -8,6 +8,8 @@ puzzles/*/*.txt
 
 __pycache__/
 
-.mypy_cache/
+.ruff_cache/
 
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
