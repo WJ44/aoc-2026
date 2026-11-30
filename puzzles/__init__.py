@@ -3,7 +3,7 @@
 import importlib
 from pathlib import Path
 
-from . import puzzle
+import puzzle as puzzle
 
 puzzles_folder = Path(__file__).parent
 for day_folder in puzzles_folder.glob("day*"):

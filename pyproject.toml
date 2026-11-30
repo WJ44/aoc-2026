@@ -1,0 +1,13 @@
+[project]
+name = "aoc-2026"
+version = "0.1.0"
+description = "My solutions for Advent of Code 2026 (https://adventofcode.com/)."
+readme = "README.md"
+authors = [
+    { name = "Wesley Joosten", email = "git@wjoosten.nl" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+]

@@ -9,7 +9,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 
-from puzzles.puzzle import Puzzle  # pylint: disable=wrong-import-position
+from puzzle import Puzzle  # pylint: disable=wrong-import-position
 
 
 class PuzzleX(Puzzle):
