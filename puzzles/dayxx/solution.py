@@ -1,8 +1,15 @@
 """Solution for day x of Advent of Code 2026."""
 
+from io import TextIOWrapper
 from typing import Any
 
-from puzzle import Puzzle
+if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+
+from puzzles.puzzle import Puzzle
 
 
 class PuzzleX(Puzzle):
@@ -12,7 +19,7 @@ class PuzzleX(Puzzle):
 
     day = 0
 
-    def parse_input(self, file) -> Any:
+    def parse_input(self, file: TextIOWrapper) -> Any:
         puzzle_input = None
         return puzzle_input
 

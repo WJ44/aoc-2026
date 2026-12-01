@@ -5,7 +5,7 @@ Main module to run all puzzles and print their solutions.
 from dotenv import load_dotenv
 
 from downloader import download
-from puzzle import Puzzle
+from puzzles.puzzle import Puzzle
 
 
 def main():
