@@ -1,8 +1,8 @@
 """Solution for day 1 of Advent of Code 2026."""
 
 from collections import Counter
-from functools import reduce
 from io import TextIOWrapper
+from math import prod
 from typing import Any
 
 if __name__ == "__main__":
@@ -26,18 +26,10 @@ class Puzzle1(Puzzle):
         return puzzle_input
 
     def solve_part_one(self, puzzle_input: Any) -> int:
-        return reduce(
-            lambda result, current: result * current[0],
-            Counter(puzzle_input).most_common(3),
-            1,
-        )
+        return prod(id for id, _ in Counter(puzzle_input).most_common(3))
 
     def solve_part_two(self, puzzle_input: Any) -> int:
-        return reduce(
-            lambda result, current: result * current[0],
-            Counter(puzzle_input).most_common()[:-4:-1],
-            1,
-        )
+        return prod(id for id, _ in Counter(puzzle_input).most_common()[-3:])
 
 
 if __name__ == "__main__":
