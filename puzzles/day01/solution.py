@@ -1,10 +1,8 @@
 """Solution for day 1 of Advent of Code 2026."""
 
-import operator
 from collections import Counter
 from functools import reduce
 from io import TextIOWrapper
-from itertools import product
 from typing import Any
 
 if __name__ == "__main__":
