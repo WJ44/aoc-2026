@@ -3,7 +3,6 @@
 from collections import Counter
 from io import TextIOWrapper
 from math import prod
-from typing import Any
 
 if __name__ == "__main__":
     import sys

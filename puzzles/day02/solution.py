@@ -1,8 +1,6 @@
 """Solution for day 2 of Advent of Code 2026."""
 
 from io import TextIOWrapper
-from math import dist
-from typing import Any
 
 if __name__ == "__main__":
     import sys
