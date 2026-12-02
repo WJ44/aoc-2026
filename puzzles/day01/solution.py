@@ -21,14 +21,14 @@ class Puzzle1(Puzzle):
 
     day = 1
 
-    def parse_input(self, file: TextIOWrapper) -> Any:
+    def parse_input(self, file: TextIOWrapper) -> list[int]:
         puzzle_input = [int(line) for line in file]
         return puzzle_input
 
-    def solve_part_one(self, puzzle_input: Any) -> int:
+    def solve_part_one(self, puzzle_input: list[int]) -> int:
         return prod(id for id, _ in Counter(puzzle_input).most_common(3))
 
-    def solve_part_two(self, puzzle_input: Any) -> int:
+    def solve_part_two(self, puzzle_input: list[int]) -> int:
         return prod(id for id, _ in Counter(puzzle_input).most_common()[-3:])
 
 
