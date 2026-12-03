@@ -1,5 +1,5 @@
 """
-Download input for a given day of Advent of Code 2025.
+Download input for a given day of Advent of Code 2026.
 """
 
 import argparse

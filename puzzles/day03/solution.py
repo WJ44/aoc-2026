@@ -13,7 +13,7 @@ from puzzles.puzzle import Puzzle
 
 class Puzzle3(Puzzle):
     """
-    Solution for day 3 of Advent of Code 2025.
+    Solution for day 3 of Advent of Code 2026.
     """
 
     day = 3
