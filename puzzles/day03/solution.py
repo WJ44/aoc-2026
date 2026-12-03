@@ -23,7 +23,7 @@ class Puzzle3(Puzzle):
     day = 3
 
     def parse_input(self, file: TextIOWrapper) -> list[list[bool]]:
-        puzzle_input = [[c == "#" for c in line] for line in file]
+        puzzle_input = [[c == "#" for c in line.strip()] for line in file]
         return puzzle_input
 
     def solve_part_one(self, puzzle_input: list[list[bool]]) -> int:
@@ -45,7 +45,7 @@ class Puzzle3(Puzzle):
         for y, line in enumerate(puzzle_input):
             for x, tree in enumerate(line):
                 if tree:
-                    for dx in range(1, min(len(line) - x - 1, len(puzzle_input) - y)):
+                    for dx in range(1, min(len(line) - x, len(puzzle_input) - y)):
                         for dy in range(0, min(x + 1, len(puzzle_input) - y - dx)):
                             if (
                                 puzzle_input[y + dy][x + dx]
