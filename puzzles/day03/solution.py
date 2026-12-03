@@ -1,10 +1,6 @@
 """Solution for day 3 of Advent of Code 2026."""
 
 from io import TextIOWrapper
-from typing import Any
-
-import puzzles
-from puzzles.dayxx.solution import PuzzleX
 
 if __name__ == "__main__":
     import sys
