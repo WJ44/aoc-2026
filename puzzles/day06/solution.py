@@ -13,8 +13,6 @@ if __name__ == "__main__":
 
 from puzzles.puzzle import Puzzle
 
-POINTS = {1: (47, 30), 2: (29, 59), 3: (56, 35)}
-
 
 class Puzzle6(Puzzle):
     """
@@ -22,6 +20,9 @@ class Puzzle6(Puzzle):
     """
 
     day = 6
+
+    points = {1: (47, 30), 2: (29, 59), 3: (56, 35)}
+    light = 2026
 
     def parse_input(self, file: TextIOWrapper) -> dict[int, list[int]]:
         puzzle_input = [line.strip().split("-") for line in file]
@@ -61,23 +62,23 @@ class Puzzle6(Puzzle):
                 neighbours = set()
                 for light in explored:
                     neighbours.update(puzzle_input[light])
-                for point in POINTS:
+                for point in self.points:
                     if point in neighbours - explored:
                         distances[point] = i + 1
                 explored.update(neighbours)
-            for point_a, point_b in combinations(POINTS, 2):
+            for point_a, point_b in combinations(self.points, 2):
                 if not (
-                    sum(POINTS[point_a]) - sum(POINTS[point_b])
+                    sum(self.points[point_a]) - sum(self.points[point_b])
                     == distances[point_a] - distances[point_b]
                 ):
                     break
                 bottom_left = corner
-            for point_a, point_b in combinations(POINTS, 2):
+            for point_a, point_b in combinations(self.points, 2):
                 if not (
-                    POINTS[point_b][0]
-                    - POINTS[point_a][0]
-                    + POINTS[point_a][1]
-                    - POINTS[point_b][1]
+                    self.points[point_b][0]
+                    - self.points[point_a][0]
+                    + self.points[point_a][1]
+                    - self.points[point_b][1]
                     == distances[point_a] - distances[point_b]
                 ):
                     break
@@ -99,9 +100,9 @@ class Puzzle6(Puzzle):
                         print(light, new_light)
                         new_lights[new_light] = (x, y + 1)
             coords.update(new_lights)
-        offset_x = POINTS[1][0] - coords[1][0]
-        offset_y = POINTS[1][1] - coords[1][1]
-        answer = (coords[2026][0] + offset_x, coords[2026][1] + offset_y)
+        offset_x = self.points[1][0] - coords[1][0]
+        offset_y = self.points[1][1] - coords[1][1]
+        answer = (coords[self.light][0] + offset_x, coords[self.light][1] + offset_y)
         return answer if not flip else answer[::-1]
 
 
