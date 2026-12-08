@@ -1,6 +1,7 @@
 """Solution for day 8 of Advent of Code 2026."""
 
 from io import TextIOWrapper
+from math import ceil, floor, sqrt
 from typing import Any
 
 if __name__ == "__main__":
@@ -32,7 +33,18 @@ class Puzzle8(Puzzle):
         return current[puzzle_input[1] - 1 : puzzle_input[1] + puzzle_input[2] - 1]
 
     def solve_part_two(self, puzzle_input: Any) -> str:
-        return ""
+        location = puzzle_input[1] - 1 + 100000000000000
+        a = (-1 + sqrt(1 + 8 * (location + puzzle_input[2]))) / 2
+        current = puzzle_input[0]
+        N = 0
+        while len(current) <= 2 * ceil(a):
+            current = current + current[N : N + N + 1][::-1]
+            N += 1
+        final_step_start = floor(a) * (floor(a) + 1) // 2 + len(puzzle_input[0])
+        final_step = current[ceil(a) - 1 : ceil(a) * 2 - 1][::-1]
+        return final_step[
+            location - final_step_start : location - final_step_start + puzzle_input[2]
+        ]
 
 
 if __name__ == "__main__":
