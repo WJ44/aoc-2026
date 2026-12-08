@@ -68,7 +68,7 @@ class Puzzle(ABC):
         """
 
     @abstractmethod
-    def solve_part_one(self, puzzle_input: Any) -> int | tuple[int, int]:
+    def solve_part_one(self, puzzle_input: Any) -> int | tuple[int, int] | str:
         """
         Solve part one of the day.
 
@@ -77,7 +77,7 @@ class Puzzle(ABC):
         """
 
     @abstractmethod
-    def solve_part_two(self, puzzle_input: Any) -> int | tuple[int, int]:
+    def solve_part_two(self, puzzle_input: Any) -> int | tuple[int, int] | str:
         """
         Solve part two of the day.
 
@@ -120,8 +120,8 @@ class BasePuzzleTest(unittest.TestCase):
     """
 
     day: int
-    expected_part_one: Optional[int | tuple[int, int]] = None
-    expected_part_two: Optional[int | tuple[int, int]] = None
+    expected_part_one: Optional[int | tuple[int, int] | str] = None
+    expected_part_two: Optional[int | tuple[int, int] | str] = None
     test_file: str = "test1.txt"
 
     def setUp(self):
